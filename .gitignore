@@ -1,0 +1,39 @@
+@"
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Waterbirds dataset
+data/waterbirds/
+data/images/
+data/*.tar.gz
+data/*.zip
+
+# Generated experiment results
+results/*
+!results/.gitkeep
+
+# Model checkpoints / downloaded weights
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+"@ | Set-Content .gitignore

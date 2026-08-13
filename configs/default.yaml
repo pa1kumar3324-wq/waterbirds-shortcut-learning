@@ -1,0 +1,27 @@
+# Default experiment configuration.
+# train_linear_probe.py currently reads its settings from CLI args (see
+# --help); this file documents the defaults in one place and is a natural
+# spot to extend into config-driven runs (e.g. with Hydra) if the project
+# grows past a handful of CLI flags.
+
+backbones:
+  - resnet50 # supervised CNN, ImageNet-1k
+  - vit_b16 # supervised ViT, ImageNet-1k
+  - dinov2_vitb14 # self-supervised ViT, no labels
+  - clip_vitb16 # image-text contrastive, OpenAI weights
+
+seeds: [0, 1, 2]
+
+probe:
+  epochs: 100
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+
+data:
+  root: ./data/waterbirds/waterbird_complete95_forest2water2
+  seg_root: null # set to the CUB-200-2011 segmentations/ dir for the masking ablation
+
+results:
+  csv: results/summary.csv
+  out_dir: results/
